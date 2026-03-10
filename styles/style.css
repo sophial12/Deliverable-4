@@ -1,0 +1,259 @@
+/* Page container */
+body {
+    max-width: 430px;
+    margin: auto;
+    padding: 0 12px; /* Adds padding so content doesn't touch edges */
+    box-sizing: border-box; /* Ensures padding is included in element width */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* Uses system fonts for better performance and consistency */
+} /* Centers the page and limits the width so the layout looks good on mobile screens */
+
+/* Typography/font-sizing */
+h1 { 
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+} /* Scales main heading based on screen size */
+.card h2 {
+    font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+} /* Responsive sizing for card headings */
+.time {
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+} /* Responsive sizing for race times */
+p {
+    font-size: clamp(.9rem, 2.5vw, 1.1rem);
+} /* Scales paragraph text for readability across devices */
+
+/* Header */
+header {
+  position: sticky; /* Sticky header stays on top while user scrolls */
+  top: 0;
+  background: white; 
+  padding: 1rem;
+  border-bottom: 1px solid #ddd; /* Light colored divider below header */
+  z-index: 100; /* Keeps header above all other elements */
+}
+header h1 {
+    font-size: 24px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    text-align: center;
+} /* Center aligns "Garrett Comer" and sets font size and top and bottom margins */
+header p {
+    font-size: 8px;
+    margin-top: 0px;
+    text-align: center;
+} /* Center aligns "Skyline High School Class of 2027" and sets font size and top margin */
+
+/* Navigation */
+nav {
+    display: flex; /* Creates horizontal navigation layout */
+    justify-content: center; /* Centers navigation buttons */
+    gap: 15px;  /* Space between buttons */
+    margin-top: 10px;
+} 
+nav a {
+    text-decoration: none; 
+    background: black; 
+    color: white;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+} /* Styles navigation links as rounded buttons */
+
+/* Home Button */
+.home-button-active {
+    position: auto;
+    top: 10px;
+    left: 10px;
+    z-index: 1000; /* Ensures button stays above other content */
+} /* Positions home button within header */
+.home-button-active img {
+    width: 25px;
+    height: auto;
+} /* Controls the size of the home icon image */
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    justify-items: center;
+} /* Layout container for header menu elements */
+
+
+/* Images */
+img {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 10px;
+} /* Default styling for all images */
+.bio-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+} /* Bio image at top of homepage */
+.athlete-photo, .athlete-photo-1{
+    width: 100%;
+    height: 350px;
+    border-radius: 10px;
+    object-fit: cover; /* Ensures image fills container properly */
+} /* Athlete race photos */
+.athlete-photo-1 {
+    object-position: top; /* Variation of athlete photo with top alignment to ensure image is cropped properly */
+} 
+
+/* Cards */
+.card {
+    border-radius: 20px;
+    margin: 15px;
+    padding: 10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4)
+} /* Card layout used for race results or info blocks */
+.card h2 {
+    text-align: center;
+    font-size: 20px;
+    margin: 15px;
+} /* Card title formatting */
+.card-content{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding:15px;
+    border-top:1px solid #eee;
+} /* Content area inside card */
+.card:hover{
+    transform: translateY(-4px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+} /* Hover effect lifts card slightly */
+
+/* Cards Dropdown Component */
+summary {
+  list-style: none;
+} 
+summary::-webkit-details-marker {
+  display: none;
+} /* Removes default browser triangle icon */
+.card-summary::after {
+    content: " ▼";
+    display: flex;
+    justify-content: center;
+} /* Adds custom dropdown arrow */
+.card[open] .card-summary::after {
+    content:" ▲";
+} /* Changes arrow when dropdown is open */
+details[open] .card-content {
+    animation: expand .50s ease;
+} /* Animates card expansion */
+@keyframes expand {
+    from {
+        opacity:0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity:1;
+        transform: translateY(0);
+    }
+} /* Dropdown expansion animation */
+.time-section{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+} /* Centers time information inside card */
+
+/* Home Page */
+.content-wrapper {
+    border-radius: 10px;
+    margin: 15px;
+    padding: 10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.4)
+} /* Container wrapping main homepage content */
+.bio-section {
+    width: auto;
+    background:#f7f7f7;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+} /* Biography section styling */
+.bio-section summary {
+    font-weight:bold;
+    font-size:clamp(1.2rem, 3vw, 1.5rem);
+    cursor:pointer;
+} /* Clickable dropdown heading for bio section */
+
+/* Home Page Dropdown Component */
+.bio-section summary::after {
+    content:" ▼";
+} /* Adds arrow indicator */
+.bio-section[open] summary::after {
+    content:" ▲";
+} /* Arrow changes when dropdown is open */
+.bio-section[open] {
+    animation:fadeIn .3s ease;
+} /* Fade animation when bio expands */
+@keyframes fadeIn {
+    from{opacity:0;}
+    to{opacity:1;}
+} /* Fade animation definition */
+
+/* Footer */
+footer {
+    justify-items: center;
+    font-size: 18px;
+}
+
+/* Addresses Prefers-Reduced Motion Media Query */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+} /* Disables animations for users who prefer reduced motion */
+
+/* Reacts to User Color Schemes */
+body {
+  background: white;
+  color: black;
+} /* Default light theme colors */
+
+@media (prefers-color-scheme: dark){
+
+  body{
+    background:#121212;
+    color: white;
+  } /* Dark background with light text */
+
+  header{
+    background:#1a1a1a;
+    border-bottom:1px solid #333;
+  } /* Dark header */
+
+  nav a{
+    background:#333;
+    color:white;
+  } /* Dark navigation buttons */
+
+  .card{
+    background:#333;
+    box-shadow:0 4px 10px rgba(0,0,0,2);
+  } /* Dark cards */
+
+  .bio-section{
+    background:#333;
+    box-shadow:0 4px 10px rgba(0,0,0,1)
+  } /* Dark biography section */
+
+  .content-wrapper{
+    background:#333;
+  } /* Dark wrapper container */
+
+  .card-content{
+    border-top:1px solid #333;
+  } /* Dark divider line */
+
+  .home-button-active img{
+    filter: invert(1);
+  } /* Inverts home icon color so it stays visible */
+
+}
+
