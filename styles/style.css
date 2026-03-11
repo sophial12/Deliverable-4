@@ -58,6 +58,10 @@ nav a {
     font-size: 14px;
     font-weight: 600;
 } /* Styles navigation links as rounded buttons */
+nav a.active {
+    background: teal; 
+    color: white;
+} /* Changes the color of nav buttons based on which page the user is on */
 
 /* Home Button */
 .home-button-active {
@@ -195,6 +199,24 @@ details[open] .card-content {
     to{opacity:1;}
 } /* Fade animation definition */
 
+/* Link Colors */
+.text-link {
+    color: teal;
+    text-decoration: none;
+} /* Link to spreadsheet */
+.text-link:visited {
+    color: purple;
+    text-decoration: underline;
+}
+p a:link {
+    color: teal;
+    text-decoration: none;
+} /* Links for athlete profile and "back to top" */
+p a:visited {
+    color: purple;
+    text-decoration: underline;
+}
+
 /* Footer */
 footer {
     justify-items: center;
@@ -255,5 +277,22 @@ body {
     filter: invert(1);
   } /* Inverts home icon color so it stays visible */
 
-}
+  .text-link {
+    color: rgb(246, 255, 0);
+    text-decoration: none;
+  } /* Link to spreadsheet */
+  .text-link:visited {
+    color: rgb(0, 255, 242);
+    text-decoration: underline;
+  } 
 
+  p a:link {
+    color: rgb(246, 255, 0);
+    text-decoration: none;
+  } /* Links for athlete profile and "back to top" */
+
+  p a:visited {
+    color: rgb(0, 255, 242);
+    text-decoration: underline;
+  } 
+}
