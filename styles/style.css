@@ -203,8 +203,8 @@ details[open] .card-content {
 } /* Fade animation definition */
 
 /* Link Colors */
-.text-link {
-    color: #004AC2 !important;
+.text-link:link{
+    color: #004AC2;
 } /* Link to spreadsheet */
 .text-link:visited {
     color: purple;
@@ -278,8 +278,8 @@ body {
     filter: invert(1);
   } /* Inverts home icon color so it stays visible */
 
-  .text-link {
-    color: rgb(246, 255, 0) !important;
+  .text-link:link {
+    color: rgb(246, 255, 0);
   } /* Link to spreadsheet */
 
   .text-link:visited {
