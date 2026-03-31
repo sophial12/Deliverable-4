@@ -1,6 +1,5 @@
 /* Page container */
 body {
-    max-width: 430px;
     margin: auto;
     padding: 0 12px; /* Adds padding so content doesn't touch edges */
     box-sizing: border-box; /* Ensures padding is included in element width */
@@ -104,6 +103,10 @@ img {
     object-position: top; /* Variation of athlete photo with top alignment to ensure image is cropped properly */
 } 
 
+.grid {
+    display: grid;
+}
+
 /* Cards */
 .card {
     border-radius: 20px;
@@ -201,7 +204,7 @@ details[open] .card-content {
 
 /* Link Colors */
 .text-link {
-    color: teal;
+    color: #004AC2 !important;
 } /* Link to spreadsheet */
 .text-link:visited {
     color: purple;
@@ -260,7 +263,7 @@ body {
 
   .bio-section{
     background:#333;
-    box-shadow:0 4px 10px rgba(0,0,0,1)
+    box-shadow:0 4px 10px rgba(0,0,0,1);
   } /* Dark biography section */
 
   .content-wrapper{
@@ -276,9 +279,9 @@ body {
   } /* Inverts home icon color so it stays visible */
 
   .text-link {
-    color: rgb(246, 255, 0);
+    color: rgb(246, 255, 0) !important;
   } /* Link to spreadsheet */
-  
+
   .text-link:visited {
     color: rgb(0, 255, 242);
     text-decoration: underline;
@@ -292,5 +295,43 @@ body {
     color: rgb(0, 255, 242);
     text-decoration: underline;
   } 
+}
+@media screen and (min-width: 650px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    } /* When the screen is greater than or equal to 650px, the screen adjusts to two columns*/
+    .grid h2 {
+        min-height: 42px;
+    } /* Ensures the header has a fixed height */
+
+    /*.card:last-child{
+        grid-column: 1/-1;
+        width: 50%;
+        margin: auto;
+    }*/
+
+    .bio-section:last-child {
+        grid-column: 1/-1;
+    } /* Makes the last .bio-section stretch across all grid columns */
+   
+}
+@media screen and (min-width: 900px) {
+    .grid {
+        grid-template-columns: 1fr 1fr 1fr;
+    } /* When the screen is greater than or equal to 900px, the screen adjusts to two columns*/
+    .grid h2 {
+        min-height: 42px;
+    } /* Ensures the header has a fixed height */
+    .bio-section:first-of-type {
+        grid-column: 2/-1;
+    } /* Makes the last .bio-section start at column 2 and stretch to the last grid line */
+
+    /*.card:last-child{
+        grid-column:auto;
+        width: 90%;
+        margin: auto;
+    }*/
+}
+
 
 
